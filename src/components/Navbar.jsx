@@ -23,10 +23,10 @@ function Navbar() {
   const buttonRef = useRef(null)
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  // On dedicated routes (/events, /merch) keep that pill active; elsewhere scroll position decides
+  // On dedicated routes (/events, /chapters, /merch) keep that pill active; elsewhere scroll position decides
   const current = pathname.startsWith('/merch')
     ? 'merch'
-    : pathname === '/events'
+    : pathname === '/events' || pathname === '/chapters'
       ? 'events'
       : active
 

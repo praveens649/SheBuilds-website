@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx'
 import AllBlogs from './pages/AllBlogs.jsx'
 import AllEvents from './pages/AllEvents.jsx'
 import BlogPost from './pages/BlogPost.jsx'
+import Chapters from './pages/Chapters.jsx'
 import NotFound from './pages/NotFound.jsx'
 import MerchLayout from './pages/merch/MerchLayout.jsx'
 import MerchHome from './pages/merch/MerchHome.jsx'
@@ -45,6 +46,7 @@ function App() {
               />
             ))}
           <Route path="events" element={<AllEvents />} />
+          <Route path="chapters" element={<Chapters />} />
           <Route path="blogs/all" element={<AllBlogs />} />
           <Route path="blogs/:slug" element={<BlogPost />} />
 

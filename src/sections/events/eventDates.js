@@ -61,6 +61,23 @@ export function isPastEvent(event, now = new Date()) {
   return now.getTime() >= last.until
 }
 
+const MONTH_FMT = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const DAY_FMT = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const DATETIME_PARTS = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }
+const IST_YEAR_FMT = new Intl.DateTimeFormat('en-IN', { year: 'numeric', timeZone: 'Asia/Kolkata' })
+
+// "Oct 2024" (month only), "15 Nov 2026" (date only), "Sun, 15 Nov, 10:00 am" (date-time, India
+// time, plus the year when it isn't this year), or "Date TBA". Month and date values are formatted
+// in UTC from their written parts, so they never shift a day or month with the viewer's time zone.
+export function formatEventStart(value, now = new Date()) {
+  const when = parseEventDate(value)
+  if (!when) return 'Date TBA'
+  if (when.precision === 'month') return MONTH_FMT.format(Date.UTC(when.year, when.month - 1, 1))
+  if (when.precision === 'date') return DAY_FMT.format(Date.UTC(when.year, when.month - 1, when.day))
+  const sameYear = IST_YEAR_FMT.format(when.from) === IST_YEAR_FMT.format(now)
+  return new Intl.DateTimeFormat('en-IN', sameYear ? DATETIME_PARTS : { ...DATETIME_PARTS, year: 'numeric' }).format(when.from)
+}
+
 // The one button an event may have, or null (then no button at all, never a dead one):
 //   upcoming with registerUrl  -> Register
 //   past with postUrl          -> View post (the recap)

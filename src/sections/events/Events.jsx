@@ -28,13 +28,21 @@ export default function Events() {
       <EventFilters
         {...filters}
         action={
-          <Link
-            aria-label="View all events"
-            to={`/events${filtersToSearch({ selection, selectedTags })}`}
-            className={`${pillClass(false)} shrink-0 whitespace-nowrap ${PHONE_PILL_CLASS}`}
-          >
-            View all<span className="max-sm:hidden"> events</span> <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              to="/chapters"
+              className={`${pillClass(false)} whitespace-nowrap ${PHONE_PILL_CLASS}`}
+            >
+              Chapters
+            </Link>
+            <Link
+              aria-label="View all events"
+              to={`/events${filtersToSearch({ selection, selectedTags })}`}
+              className={`${pillClass(false)} whitespace-nowrap ${PHONE_PILL_CLASS}`}
+            >
+              View all<span className="max-sm:hidden"> events</span> <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         }
       />
 
