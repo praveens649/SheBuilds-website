@@ -32,7 +32,7 @@
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --breakpoint-navbar: 50rem;     /* 800px — nav links collapse into the menu toggle below this */
+  --breakpoint-navbar: 64rem;     /* 1024px — nav links collapse into the menu toggle below this */
 }
 
 @layer base {

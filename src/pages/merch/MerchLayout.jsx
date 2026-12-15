@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+import PageLoader from '../../components/PageLoader.jsx'
 import { Link, Outlet, useLocation } from 'react-router'
 import { ShoppingCartIcon } from '../../merch/MerchIcons.jsx'
 import { useMerch } from '../../merch/useMerch.js'
@@ -26,11 +28,10 @@ export default function MerchLayout() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`rounded-full border-2 border-ink px-4 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${
-                  isActive(item)
+                className={`rounded-full border-2 border-ink px-4 py-1.5 font-body text-sm font-bold shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${isActive(item)
                     ? 'bg-accent-alt text-ink'
                     : 'bg-background text-ink hover:bg-accent-alt/20'
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>
@@ -50,7 +51,9 @@ export default function MerchLayout() {
         </div>
       </div>
 
-      <Outlet />
+      <Suspense fallback={<PageLoader />}>
+        <Outlet />
+      </Suspense>
     </div>
   )
 }

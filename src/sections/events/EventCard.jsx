@@ -72,7 +72,7 @@ export default function EventCard({ event }) {
 
         <hr className={`border-muted/30 max-sm:hidden ${link ? '' : 'mt-auto'}`} />
 
-        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted max-sm:items-start max-sm:text-xs ${link ? '' : 'max-sm:mt-auto'}`}>
+        <div className={`flex flex-col items-center gap-1.5 font-body text-sm text-muted text-center max-sm:text-xs ${link ? '' : 'max-sm:mt-auto'}`}>
           <span className="inline-flex items-center gap-1.5">
             <svg {...iconProps}>
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -80,12 +80,15 @@ export default function EventCard({ event }) {
             </svg>
             {formatStart(start)}
           </span>
-          <span className="inline-flex items-center gap-1.5 max-sm:max-w-full">
-            <svg {...iconProps}>
-              <path d="M12 21s7-6.5 7-11.5a7 7 0 1 0-14 0C5 14.5 12 21 12 21Z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            <span className="max-sm:line-clamp-2">{venue ?? 'Venue TBA'}</span>
+          {/* Inline icon inside a text-center span keeps wrapped lines centered with the pin instead of pinning left */}
+          <span className="max-w-full max-sm:line-clamp-2">
+            <span>
+              <svg {...iconProps} className={`${iconProps.className} mr-1.5 inline-block align-text-bottom`}>
+                <path d="M12 21s7-6.5 7-11.5a7 7 0 1 0-14 0C5 14.5 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              {venue ?? 'Venue TBA'}
+            </span>
           </span>
           {/* Which chapter ran it, 640px and up only: the phone card doesn't change */}
           {locationLabel && <span className="text-xs text-muted max-sm:hidden">{locationLabel}</span>}

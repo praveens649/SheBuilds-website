@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
+import PageLoader from '../../components/PageLoader.jsx'
 import { Link, Outlet, useLocation } from 'react-router'
 import { useMerch } from '../../merch/useMerch.js'
 import { BRUTAL_CARD, BRUTAL_INPUT, PILL_INK } from '../../merch/merchStyles.js'
@@ -126,11 +127,10 @@ export default function AdminLayout() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`rounded-full border-2 border-ink px-4 py-2 font-body text-sm font-bold transition ${
-                    active
+                  className={`rounded-full border-2 border-ink px-4 py-2 font-body text-sm font-bold transition ${active
                       ? 'bg-accent text-ink shadow-brutal-sm'
                       : 'bg-surface text-ink hover:bg-background'
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -162,7 +162,9 @@ export default function AdminLayout() {
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-6 md:p-10">
         <div className="mx-auto max-w-6xl">
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
     </div>
