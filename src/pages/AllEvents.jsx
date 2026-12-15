@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import EventsTimeline from '../sections/events/EventsTimeline.jsx'
 import { EventFilters, EventsEmpty } from '../sections/events/EventFilters.jsx'
+import EventStatsBar from '../sections/events/EventStatsBar.jsx'
 import { filtersFromSearch, filtersToSearch, useEventFilters } from '../sections/events/useEventFilters.js'
 import { getEvents } from '../sections/events/loadEvents.js'
 import { resultsAnnouncement, splitTimeline, yearId } from '../sections/events/eventTimeline.js'
@@ -16,7 +17,8 @@ export default function AllEvents() {
   const { search } = useLocation()
   const [initialFilters] = useState(() => filtersFromSearch(search))
   const filters = useEventFilters(events, initialFilters)
-  const { filtered, selection, selectedTags } = filters
+  const { filtered, selection, selectedTags, query } = filters
+  const isFiltered = Boolean(query.trim() || selectedTags.length > 0 || selection.city || selection.chapter)
 
   const [eventView, setEventView] = useState('regular')
 
@@ -83,6 +85,8 @@ export default function AllEvents() {
       <h1 id="all-events-heading" className="about__heading">
         All events
       </h1>
+
+      <EventStatsBar filteredCount={visibleEvents.length} isFiltered={isFiltered} />
 
       <p aria-live="polite" className="sr-only">
         {resultsAnnouncement(visibleEvents.length)}

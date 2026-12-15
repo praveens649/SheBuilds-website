@@ -110,90 +110,23 @@ export function getChapters() {
     }))
 }
 
-// Directory metadata for /chapters: chapter stats, cities, and overall totals.
-export function getChapterDirectory(now = new Date()) {
+// Aggregated counts across all chapters and events for the Events stats bar.
+export function getEventStats(now = new Date()) {
   const nowMs = now.getTime()
-  const eventsByChapter = new Map()
+  const cities = new Set(CHAPTERS.map((c) => c.cityId))
+  let upcomingEvents = 0
 
-  for (const event of EVENTS) {
-    if (!eventsByChapter.has(event.chapterId)) eventsByChapter.set(event.chapterId, [])
-    eventsByChapter.get(event.chapterId).push(event)
+  for (const ev of EVENTS) {
+    const start = parseEventDate(ev.start)
+    if (!start) continue
+    const last = parseEventDate(ev.end) ?? start
+    if (nowMs < last.until) upcomingEvents += 1
   }
 
-  let totalEvents = 0
-  let upcomingEvents = 0
-  const cityMap = new Map()
-
-  const chapters = CHAPTERS.map((chapter) => {
-    const chapterEvents = eventsByChapter.get(chapter.id) ?? []
-    let upcomingCount = 0
-    let pastCount = 0
-    let nextEvent = null
-    let nextFrom = Infinity
-    let latestPast = null
-    let latestUntil = -Infinity
-    const formatSet = new Set()
-
-    for (const ev of chapterEvents) {
-      if (ev.format) formatSet.add(ev.format)
-      const start = parseEventDate(ev.start)
-      if (!start) continue
-      const last = parseEventDate(ev.end) ?? start
-      if (nowMs < last.until) {
-        upcomingCount += 1
-        if (start.from < nextFrom) {
-          nextFrom = start.from
-          nextEvent = ev
-        }
-      } else {
-        pastCount += 1
-        if (last.until > latestUntil) {
-          latestUntil = last.until
-          latestPast = ev
-        }
-      }
-    }
-
-    totalEvents += chapterEvents.length
-    upcomingEvents += upcomingCount
-
-    if (!cityMap.has(chapter.cityId)) {
-      cityMap.set(chapter.cityId, { city: chapter.city, cityId: chapter.cityId, chapterCount: 0, eventCount: 0 })
-    }
-    const cityEntry = cityMap.get(chapter.cityId)
-    cityEntry.chapterCount += 1
-    cityEntry.eventCount += chapterEvents.length
-
-    return {
-      id: chapter.id,
-      name: chapter.name,
-      college: chapter.college,
-      city: chapter.city,
-      cityId: chapter.cityId,
-      eventCount: chapterEvents.length,
-      upcomingCount,
-      pastCount,
-      formats: [...formatSet],
-      highlightEvent: nextEvent ?? latestPast ?? chapterEvents[0] ?? null,
-      highlightIsUpcoming: Boolean(nextEvent),
-    }
-  }).sort((a, b) => {
-    const cityOrder = byText(a.city, b.city)
-    if (cityOrder !== 0) return cityOrder
-    if ((a.college === null) !== (b.college === null)) return a.college === null ? -1 : 1
-    return byText(a.college ?? a.name, b.college ?? b.name)
-  })
-
-  const cities = [...cityMap.values()].sort((a, b) => byText(a.city, b.city))
-
   return {
-    chapters,
-    cities,
-    stats: {
-      totalChapters: chapters.length,
-      totalCities: cities.length,
-      totalEvents,
-      upcomingEvents,
-    },
+    totalChapters: CHAPTERS.length,
+    totalCities: cities.size,
+    totalEvents: EVENTS.length,
+    upcomingEvents,
   }
 }

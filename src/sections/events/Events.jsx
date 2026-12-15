@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import EventCarousel from './EventCarousel.jsx'
 import { EventFilters, EventsEmpty, PHONE_PILL_CLASS } from './EventFilters.jsx'
+import EventStatsBar from './EventStatsBar.jsx'
 import { filtersToSearch, pillClass, useEventFilters } from './useEventFilters.js'
 import { getEvents } from './loadEvents.js'
 import { resultsAnnouncement } from './eventTimeline.js'
@@ -11,6 +12,7 @@ export default function Events() {
   const events = useMemo(() => getEvents(), [])
   const filters = useEventFilters(events)
   const { query, selectedTags, selection, filtered } = filters
+  const isFiltered = Boolean(query.trim() || selectedTags.length > 0 || selection.city || selection.chapter)
 
   return (
     <section
@@ -22,27 +24,21 @@ export default function Events() {
         Events
       </h2>
 
+      <EventStatsBar filteredCount={filtered.length} isFiltered={isFiltered} />
+
       {/* "View all events" sits at the end of the tag pills' row, same height as the pills
           (44px; 36px on phones, where its visible label shortens to "View all"). It carries the active city or chapter and tags, so
           /events opens with the same filters. */}
       <EventFilters
         {...filters}
         action={
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              to="/chapters"
-              className={`${pillClass(false)} whitespace-nowrap ${PHONE_PILL_CLASS}`}
-            >
-              Chapters
-            </Link>
-            <Link
-              aria-label="View all events"
-              to={`/events${filtersToSearch({ selection, selectedTags })}`}
-              className={`${pillClass(false)} whitespace-nowrap ${PHONE_PILL_CLASS}`}
-            >
-              View all<span className="max-sm:hidden"> events</span> <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <Link
+            aria-label="View all events"
+            to={`/events${filtersToSearch({ selection, selectedTags })}`}
+            className={`${pillClass(false)} shrink-0 whitespace-nowrap ${PHONE_PILL_CLASS}`}
+          >
+            View all<span className="max-sm:hidden"> events</span> <span aria-hidden="true">→</span>
+          </Link>
         }
       />
 

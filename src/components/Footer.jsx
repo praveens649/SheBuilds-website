@@ -52,11 +52,6 @@ function Footer() {
                   )}
                 </li>
               ))}
-              <li>
-                <Link to="/chapters" className={navLinkClass}>
-                  Chapters
-                </Link>
-              </li>
             </ul>
           </nav>
 
