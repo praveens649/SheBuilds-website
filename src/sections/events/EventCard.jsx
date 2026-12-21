@@ -1,4 +1,4 @@
-import { eventLink, parseEventDate } from './eventDates.js'
+import { eventLink, formatEventStart as formatStart } from './eventDates.js'
 import { IMAGE_POSITION_CLASS } from './eventsData.js'
 import { tagLabel } from './eventTags.js'
 import '../blogs/Blogs.css' // .blogs__media-pattern, the grid pattern blog cards use for a missing cover
@@ -6,23 +6,6 @@ import '../blogs/Blogs.css' // .blogs__media-pattern, the grid pattern blog card
 // The coral pill button (Register / View post)
 const VIEW_EVENT_CLASS =
   'mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-accent px-5 py-2.5 font-body font-bold text-ink shadow-brutal-sm transition motion-reduce:transition-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink max-sm:py-1.5 max-sm:text-sm'
-
-const MONTH_FMT = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-const DAY_FMT = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const DATETIME_PARTS = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }
-const IST_YEAR_FMT = new Intl.DateTimeFormat('en-IN', { year: 'numeric', timeZone: 'Asia/Kolkata' })
-
-// "Oct 2024" (month only), "15 Nov 2026" (date only), "Sun, 15 Nov, 10:00 am" (date-time, India
-// time, plus the year when it isn't this year), or "Date TBA". Month and date values are formatted
-// in UTC from their written parts, so they never shift a day or month with the viewer's time zone.
-function formatStart(value, now = new Date()) {
-  const when = parseEventDate(value)
-  if (!when) return 'Date TBA'
-  if (when.precision === 'month') return MONTH_FMT.format(Date.UTC(when.year, when.month - 1, 1))
-  if (when.precision === 'date') return DAY_FMT.format(Date.UTC(when.year, when.month - 1, when.day))
-  const sameYear = IST_YEAR_FMT.format(when.from) === IST_YEAR_FMT.format(now)
-  return new Intl.DateTimeFormat('en-IN', sameYear ? DATETIME_PARTS : { ...DATETIME_PARTS, year: 'numeric' }).format(when.from)
-}
 
 const iconProps = {
   'aria-hidden': true,

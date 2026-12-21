@@ -111,3 +111,24 @@ export function getChapters() {
       }),
     }))
 }
+
+// Aggregated counts across all chapters and events for the Events stats bar.
+export function getEventStats(now = new Date()) {
+  const nowMs = now.getTime()
+  const cities = new Set(CHAPTERS.map((c) => c.cityId))
+  let upcomingEvents = 0
+
+  for (const ev of EVENTS) {
+    const start = parseEventDate(ev.start)
+    if (!start) continue
+    const last = parseEventDate(ev.end) ?? start
+    if (nowMs < last.until) upcomingEvents += 1
+  }
+
+  return {
+    totalChapters: CHAPTERS.length,
+    totalCities: cities.size,
+    totalEvents: EVENTS.length,
+    upcomingEvents,
+  }
+}

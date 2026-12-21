@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import EventCarousel from './EventCarousel.jsx'
 import { EventFilters, EventsEmpty, PHONE_PILL_CLASS } from './EventFilters.jsx'
+import EventStatsBar from './EventStatsBar.jsx'
 import { filtersToSearch, pillClass, useEventFilters } from './useEventFilters.js'
 import { getEvents } from './loadEvents.js'
 import { resultsAnnouncement } from './eventTimeline.js'
@@ -11,6 +12,7 @@ export default function Events() {
   const events = useMemo(() => getEvents(), [])
   const filters = useEventFilters(events)
   const { query, selectedTags, selection, filtered } = filters
+  const isFiltered = Boolean(query.trim() || selectedTags.length > 0 || selection.city || selection.chapter)
 
   return (
     <section
@@ -21,6 +23,8 @@ export default function Events() {
       <h2 id="events-heading" className="about__heading">
         Events
       </h2>
+
+      <EventStatsBar filteredCount={filtered.length} isFiltered={isFiltered} />
 
       {/* "View all events" sits at the end of the tag pills' row, same height as the pills
           (44px; 36px on phones, where its visible label shortens to "View all"). It carries the active city or chapter and tags, so
