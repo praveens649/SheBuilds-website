@@ -39,6 +39,23 @@
   margin: 0;
 }
 
+html:has(.gallery__viewer[open]) {
+  overflow: hidden;
+}
+
+.gallery__viewer {
+  width: min(56rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+.gallery__full {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 60dvh;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
 /* Full section width; clips the moving track so the page never scrolls sideways.
    Only the left gap lives here: horizontal padding on the track would break the -50% maths. */
 .gallery__viewport {
@@ -54,9 +71,14 @@
   animation: gallery-scroll var(--gallery-duration) linear infinite;
 }
 
-.gallery__viewport:hover .gallery__track,
-.gallery__viewport:focus-within .gallery__track {
+.gallery__track[data-paused='true'] {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .gallery__viewport:hover .gallery__track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes gallery-scroll {

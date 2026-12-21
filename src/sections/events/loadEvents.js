@@ -45,6 +45,8 @@ const EVENTS = CHAPTERS.flatMap((chapter) =>
     venue: data.venue ?? null,
     featured: data.featured === true,
     image: data.image ?? null,
+    imagePosition: data.imagePosition ?? null,
+    imageAlt: data.imageAlt ?? null,
     registerUrl: data.registerUrl ?? null,
     postUrl: data.postUrl ?? null,
     chapterId: chapter.id,

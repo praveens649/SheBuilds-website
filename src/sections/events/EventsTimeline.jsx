@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ADD_EVENT_URL, INSTAGRAM_URL } from './eventsData.js'
+import { ADD_EVENT_URL, IMAGE_POSITION_CLASS, INSTAGRAM_URL } from './eventsData.js'
 import { dateLabel, yearId } from './eventTimeline.js'
 import { eventLink } from './eventDates.js'
 import { tagLabel } from './eventTags.js'
@@ -76,13 +76,13 @@ function TimelineItem({ event, upcoming }) {
           <div className="tl__media">
             <img
               src={event.image}
-              alt={`Photo from ${title}`}
+              alt={event.imageAlt ?? `Photo from ${title}`}
               width="1200"
               height="600"
               loading="lazy"
               decoding="async"
               onError={() => setImageFailed(true)}
-              className="tl__image"
+              className={`tl__image ${IMAGE_POSITION_CLASS[event.imagePosition] ?? ''}`.trim()}
             />
           </div>
         )}

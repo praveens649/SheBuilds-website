@@ -235,7 +235,9 @@
       "end": null,
       "venue": "EmpowerED Careers, SaiPride, Ekkatuthangal, Chennai",
       "featured": false,
-      "image": "/events/shebuilds-dec-meetup.jpg",
+      "image": "/events/shebuilds-december-meetup.webp",
+      "imagePosition": "lower",
+      "imageAlt": "Participants at the Reverse.Rebuilt.101 meetup by SheBuilds Chennai",
       "registerUrl": "https://luma.com/amexk2q4?tk=ktc9H5",
       "postUrl": null
     },

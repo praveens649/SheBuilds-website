@@ -9,7 +9,7 @@ import balsamiq from '../../assets/partners/balsamiq.png'
 import navan from '../../assets/partners/navan.png'
 import fossUnitedChennai from '../../assets/community/foss-united-chennai.png'
 import googleDeveloperGroupsChennai from '../../assets/community/google developer groups chennai.png'
-import codesapiens from '../../assets/community/Codesapiens.png'
+import sapiensCampus from '../../assets/community/sapiens-campus.png'
 import elevenLabs from '../../assets/sponsors/elevenlabs.png'
 import happyFox from '../../assets/sponsors/happyfox.png'
 import kanniniSoftwareSolutions from '../../assets/sponsors/KANNINI software solutions.png'
@@ -32,7 +32,7 @@ const communityPartners = [
   { name: 'Chennai ReactJS', logo: chennaiReactJs },
   { name: 'FOSS United Chennai', logo: fossUnitedChennai },
   { name: 'Google Developer Groups Chennai', logo: googleDeveloperGroupsChennai },
-  { name: 'Codesapiens', logo: codesapiens },
+  { name: 'Sapiens Campus', logo: sapiensCampus },
   { name: 'Azure Developer Community', logo: azureDeveloperCommunity },
   { name: 'Friends of Figma Chennai', logo: friendsOfFigmaChennai },
   { name: 'Digital Dreamers Den (D3)', logo: digitalDreamersDen },

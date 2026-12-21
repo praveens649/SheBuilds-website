@@ -10,7 +10,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 // Shared with the site, so the tag list, formats and the past/upcoming rule exist once
 import { COLLABORATED_TAG, TAG_IDS } from '../src/sections/events/eventTags.js'
-import { EVENT_FORMATS, eventId } from '../src/sections/events/eventsData.js'
+import { EVENT_FORMATS, IMAGE_POSITION_CLASS, eventId } from '../src/sections/events/eventsData.js'
 import { isPastEvent } from '../src/sections/events/eventDates.js'
 
 const ROOT = process.env.EVENTS_ROOT || '.'
@@ -21,8 +21,9 @@ const PUBLIC_DIR = join(ROOT, 'public')
 const CHAPTER_KEYS = new Set(['id', 'name', 'college', 'city', 'events'])
 const ALLOWED_KEYS = new Set([
   'title', 'description', 'tags', 'format', 'partners', 'attendees', 'start', 'end',
-  'venue', 'featured', 'image', 'registerUrl', 'postUrl',
+  'venue', 'featured', 'image', 'imagePosition', 'imageAlt', 'registerUrl', 'postUrl',
 ])
+const IMAGE_POSITIONS = new Set(Object.keys(IMAGE_POSITION_CLASS))
 const REMOVED_TAG = 'tech-skills'
 const ID_FORMAT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const REQUIRED_KEYS = ['title', 'description']
@@ -174,6 +175,12 @@ function checkEvent(where, data, chapterId, seenIds) {
         if (kb > MAX_IMAGE_KB) warn(where, `image is ${kb} KB; try to keep event images under ${MAX_IMAGE_KB} KB`)
       }
     }
+  }
+  if (data.imagePosition != null && (typeof data.imagePosition !== 'string' || !IMAGE_POSITIONS.has(data.imagePosition))) {
+    fail(where, `"imagePosition" must be one of: ${[...IMAGE_POSITIONS].join(', ')}, or null`)
+  }
+  if (data.imageAlt != null && (typeof data.imageAlt !== 'string' || data.imageAlt.trim() === '')) {
+    fail(where, '"imageAlt" must be text or null')
   }
 
   for (const key of ['registerUrl', 'postUrl']) {

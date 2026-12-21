@@ -5,7 +5,8 @@ import BlogCard, { Avatar, BlogMedia } from './BlogCard.jsx'
 import WriteForUs from './WriteForUs.jsx'
 import { POSTS, formatDate } from './blogsData.js'
 import { prefersReducedMotion } from '../../siteSections.js'
-import usePageTitle from '../../components/usePageTitle.js'
+import usePageMeta from '../../components/usePageMeta.js'
+import { SITE_URL } from '../../siteConfig.js'
 import './Blogs.css'
 
 const BACK_TO_BLOGS = { pathname: '/', hash: '#blogs' }
@@ -26,7 +27,14 @@ export default function BlogPostView({ slug }) {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'auto' })
   }, [slug])
 
-  usePageTitle(title)
+  // Each post gets its own description, canonical URL and preview image instead of the
+  // homepage's (see usePageMeta.js for why this still isn't enough for non-JS share crawlers).
+  usePageMeta({
+    title,
+    description: post?.excerpt,
+    image: post?.image ? `${SITE_URL}${post.image}` : undefined,
+    path: `/blogs/${slug}`,
+  })
 
   if (!post) {
     return (

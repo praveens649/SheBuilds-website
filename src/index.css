@@ -237,3 +237,8 @@
     display: none;
   }
 }
+
+/* Lower focal crop for wide-banner group photos so standing heads and seated faces stay framed */
+@utility object-lower {
+  object-position: 50% 80%;
+}

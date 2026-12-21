@@ -1,4 +1,5 @@
 import { eventLink, formatEventStart as formatStart } from './eventDates.js'
+import { IMAGE_POSITION_CLASS } from './eventsData.js'
 import { tagLabel } from './eventTags.js'
 import '../blogs/Blogs.css' // .blogs__media-pattern, the grid pattern blog cards use for a missing cover
 
@@ -17,15 +18,8 @@ const iconProps = {
   className: 'h-4 w-4 shrink-0 max-sm:size-3.5',
 }
 
-// Crop focus for the photo. Full class names so Tailwind can find them; anything else falls back to center.
-const IMAGE_POSITION_CLASS = {
-  top: 'object-top',
-  center: 'object-center',
-  bottom: 'object-bottom',
-}
-
 export default function EventCard({ event }) {
-  const { format, tags, title, description, start, venue, locationLabel, image, imagePosition, featured } = event
+  const { format, tags, title, description, start, venue, locationLabel, image, imagePosition, imageAlt, featured } = event
   const positionClass = IMAGE_POSITION_CLASS[imagePosition] ?? IMAGE_POSITION_CLASS.center
   // Register / View post / no button at all, decided once in eventDates.js
   const link = eventLink(event)
@@ -39,7 +33,7 @@ export default function EventCard({ event }) {
       {/* Fixed-ratio box: the photo is absolutely positioned, so it can never change the box's height */}
       <div className="relative aspect-5/2 w-full overflow-hidden border-b-2 border-ink bg-muted/30 max-sm:aspect-2/1">
         {image ? (
-          <img src={image} alt="" className={`absolute inset-0 h-full w-full object-cover ${positionClass}`} />
+          <img src={image} alt={imageAlt ?? ''} className={`absolute inset-0 h-full w-full object-cover ${positionClass}`} />
         ) : (
           <span aria-hidden="true" className="blogs__media-pattern" />
         )}

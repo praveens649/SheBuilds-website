@@ -6,6 +6,14 @@
 // load it too.
 export const EVENT_FORMATS = ['Conference', 'Workshop', 'Hackathon', 'Speaker Night', 'Meetup']
 
+// Crop focus presets for event cover photos (shared between cards and validator)
+export const IMAGE_POSITION_CLASS = {
+  top: 'object-top',
+  center: 'object-center',
+  bottom: 'object-bottom',
+  lower: 'object-lower',
+}
+
 // Where "Add it with a pull request" on the All events page points: the GitHub repository.
  // One place to change it.
 export const ADD_EVENT_URL = 'https://github.com/shebuilds-tn/SheBuilds-website'
