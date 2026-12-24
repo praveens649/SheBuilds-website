@@ -14,9 +14,9 @@
 
 ## If you are adding an event
 
-- [ ] I followed the [Add an event guide](https://github.com/renisha18/sheBuildsTN/blob/main/docs/add-event.md)
+- [ ] I followed the [Add an event guide](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/docs/add-event.md)
 
-- [ ] I edited only my chapter's file in `src/data/chapters/` (a new college: one new file, see the [Add a chapter guide](https://github.com/renisha18/sheBuildsTN/blob/main/docs/add-chapter.md))
+- [ ] I edited only my chapter's file in `src/data/chapters/` (a new college: one new file, see the [Add a chapter guide](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/docs/add-chapter.md))
 - [ ] The new event is at the **top** of `"events"`, with no `chapter` field
 - [ ] The event is in Tamil Nadu
 - [ ] **Every tag is supported by the post** (tags are optional; when unsure, I left it off)

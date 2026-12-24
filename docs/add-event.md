@@ -61,8 +61,8 @@ New events go at the **top** of the list. Paste your new `{ ... }` block right a
 ## Steps (terminal)
 
 ```bash
-git clone https://github.com/renisha18/sheBuildsTN.git
-cd sheBuildsTN
+git clone https://github.com/shebuilds-tn/SheBuilds-website.git
+cd SheBuilds-website
 git switch -c add-event/your-event-name
 npm install
 # add your event at the top of "events" in src/data/chapters/<your-chapter>.json, then:

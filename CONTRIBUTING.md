@@ -24,9 +24,9 @@ Fixing a bug or improving the docs counts too: see [Reporting bugs](#reporting-b
 For chapters adding an event (past or upcoming) to the website: no coding needed.
 Each chapter has one file in `src/data/chapters/` with all of its events; you add yours at the
 top of your chapter's file. The full step-by-step guide, template and tag rules are in
-[docs/add-event.md](https://github.com/renisha18/sheBuildsTN/blob/main/docs/add-event.md).
+[docs/add-event.md](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/docs/add-event.md).
 If your college has no file yet, start with
-[docs/add-chapter.md](https://github.com/renisha18/sheBuildsTN/blob/main/docs/add-chapter.md).
+[docs/add-chapter.md](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/docs/add-chapter.md).
 
 ---
 
@@ -59,7 +59,7 @@ address: `my-first-hackathon.md` is shown at `/blogs/my-first-hackathon`.
    saying what to fix). Then a reviewer will look at it.
 
 **Prefer to write offline?** Copy the
-[template](https://github.com/renisha18/sheBuildsTN/blob/main/src/content/blogs/_TEMPLATE.md)
+[template](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/src/content/blogs/_TEMPLATE.md)
 into any text editor, fill it in and save it as `your-title.md` (same file name rules). Then in
 `src/content/blogs/` click **Add file → Upload files**, drop your file in, choose **Propose
 changes** (or **Create a new branch for this commit and start a pull request**) and click
@@ -117,8 +117,8 @@ default pattern header.
 ### The terminal way
 
 ```bash
-git clone https://github.com/renisha18/sheBuildsTN.git
-cd sheBuildsTN
+git clone https://github.com/shebuilds-tn/SheBuilds-website.git
+cd SheBuilds-website
 git switch -c add-blog/your-title
 npm install
 cp src/content/blogs/_TEMPLATE.md src/content/blogs/your-title.md
@@ -204,7 +204,7 @@ Please use only these types.
 
 - [ ] Only the chapter's own file changed (or one new chapter file), and the automatic check is green.
 - [ ] A new chapter: the college and city are spelled correctly and the same way as the other
-      chapters (see [docs/add-chapter.md](https://github.com/renisha18/sheBuildsTN/blob/main/docs/add-chapter.md#for-reviewers)).
+      chapters (see [docs/add-chapter.md](https://github.com/shebuilds-tn/SheBuilds-website/blob/main/docs/add-chapter.md#for-reviewers)).
 - [ ] The `postUrl` opens and matches the title, date and venue.
 - [ ] Every tag is supported by the post (`women-only` is the one to check hardest).
 - [ ] `collaborated` lists real co-organisers, not sponsors.
@@ -222,7 +222,7 @@ There is no CODEOWNERS file yet; this is only an option.
 
 ## Reporting bugs
 
-First check the [existing issues](https://github.com/renisha18/sheBuildsTN/issues) to see if
+First check the [existing issues](https://github.com/shebuilds-tn/SheBuilds-website/issues) to see if
 it's already reported. If not, open a new issue with:
 
 - A clear title
@@ -233,7 +233,7 @@ it's already reported. If not, open a new issue with:
 
 ## Feature requests
 
-Open an [issue](https://github.com/renisha18/sheBuildsTN/issues) with:
+Open an [issue](https://github.com/shebuilds-tn/SheBuilds-website/issues) with:
 
 - A clear title
 - A detailed description
